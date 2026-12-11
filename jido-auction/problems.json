@@ -1,0 +1,8 @@
+[
+  { "id": "p1", "title": "Line-follow delivery bot", "brief": "Carry a payload along a marked track from the dock to the drop zone without leaving the line." },
+  { "id": "p2", "title": "Pick-and-place arm", "brief": "Pick up objects from one station and place them accurately at another using a gripper and servos." },
+  { "id": "p3", "title": "Obstacle-dodging rescue rover", "brief": "Navigate an uneven course, avoid obstacles and reach a marked casualty zone." },
+  { "id": "p4", "title": "Sorting conveyor", "brief": "Detect objects by colour or weight on a moving belt and sort them into the right bins." },
+  { "id": "p5", "title": "Energy-efficient crawler", "brief": "Cover the longest distance on a fixed energy unit. Every joule counts." },
+  { "id": "p6", "title": "Remote-controlled challenger", "brief": "Drive wirelessly through a skill course that tests speed, control and precision." }
+]

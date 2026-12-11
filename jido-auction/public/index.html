@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060B12">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Live multi-hall engineering auction for JIDO teams.">
+<title>JIDO Auction</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23060B12%27/%3E%3Cpath d=%27M20 14h24v8H36v20a12 12 0 0 1-12 12h-4v-8h4a4 4 0 0 0 4-4V22H20z%27 fill=%27%2335D6FF%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body class="team">
+<div id="toasts" role="status" aria-live="polite"></div>
+
+<!-- 1. Join -->
+<section id="v-join" class="gate" hidden>
+  <div class="card">
+    <div class="brand"><b>JIDO</b><span class="evname">Engineering Auction</span></div>
+    <h1>Take your paddle</h1>
+    <p class="mute" style="margin-bottom:18px">Register your team to get a seat in a hall. Everyone in your hall sees your bids live.</p>
+    <form id="f-join" autocomplete="off" novalidate>
+      <div class="field"><label for="j-name">Team name</label><input class="in" id="j-name" maxlength="30" autocapitalize="words" required></div>
+      <div class="field" id="j-pinbox" hidden><label for="j-pin">Recovery PIN</label>
+        <input class="in" id="j-pin" inputmode="numeric" maxlength="4" pattern="[0-9]*" placeholder="4 digits">
+        <span class="hint">That team name is already registered. Enter the 4-digit PIN from your paddle ticket to get back in.</span></div>
+      <p class="err" id="j-err" role="alert"></p>
+      <button class="btn primary wide" id="j-go" type="submit">Join the auction</button>
+    </form>
+  </div>
+</section>
+
+<!-- 2. Paddle ticket (shown once after a new registration) -->
+<section id="v-ticket" class="gate" hidden>
+  <div class="card">
+    <h1>You're in</h1>
+    <p class="mute">Screenshot this ticket. If you close the page or switch phones, the PIN lets you back in.</p>
+    <div class="ticket">
+      <div class="pad" id="t-pad">H1-01</div><div class="tn" id="t-name"></div>
+      <hr><div class="small" style="opacity:.8">Recovery PIN</div><div class="pin" id="t-pin">0000</div>
+    </div>
+    <p class="hint" style="margin-bottom:14px" id="t-hall"></p>
+    <button class="btn primary wide" id="t-go">Continue</button>
+  </div>
+</section>
+
+<!-- 3. Problem statement -->
+<section id="v-problem" class="gate" hidden>
+  <div class="card" style="max-width:640px">
+    <h1>Pick your problem statement</h1>
+    <p class="mute">This decides what your team will build, so choose with your kit plan in mind. <b>Once locked it cannot be changed.</b></p>
+    <div class="problems" id="p-list"></div>
+  </div>
+</section>
+
+<!-- 4. The auction room -->
+<div id="v-room" hidden>
+  <header class="top"><div class="wrap">
+    <div class="brand"><b>JIDO</b><span class="evname">Auction</span></div>
+    <span class="conn" id="r-conn" hidden>Reconnecting</span>
+    <div class="who"><span class="paddle" id="r-pad"></span><button id="r-me" aria-haspopup="dialog">Team</button></div>
+  </div></header>
+  <div class="purse"><div class="wrap">
+    <div><small>Balance</small><b id="r-bal">0</b></div>
+    <div><small>On hold</small><b id="r-held">0</b></div>
+    <div class="free"><small>Free to bid</small><b id="r-free">0</b></div>
+  </div></div>
+  <div class="notice" id="r-notice" hidden><div class="wrap"><span id="r-ntext"></span><button class="btn sm" id="r-nx">Dismiss</button></div></div>
+  <section class="board" aria-label="Auction clock">
+    <div class="wrap">
+      <div class="ses"><span id="b-ses-s"></span><b id="b-ses"></b><span class="fr" id="b-free"></span></div>
+      <div class="time" id="b-time" aria-live="off">--:--</div>
+      <div class="call" id="b-call"></div>
+    </div>
+    <div class="bar" id="b-bar"><i></i></div>
+  </section>
+  <div class="wrap">
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button role="tab" data-tab="live" aria-selected="true">Auction</button>
+      <button role="tab" data-tab="cat" aria-selected="false">Catalogue</button>
+      <button role="tab" data-tab="shop" aria-selected="false">Shop</button>
+      <button role="tab" data-tab="kit" aria-selected="false">My kit<span class="chip dark" id="kit-n">0</span></button>
+    </nav>
+
+    <main class="panel" id="tab-live">
+      <div class="cols">
+        <div>
+          <div id="lobby" class="lobby" hidden></div>
+          <div class="lots" id="lots"></div>
+        </div>
+        <aside class="side">
+          <section><h3>Hall bid tape</h3><ul class="tape" id="tape"></ul></section>
+          <section><h3 id="roster-h">Your hall</h3><ul class="roster" id="roster"></ul></section>
+        </aside>
+      </div>
+    </main>
+    <main class="panel" id="tab-cat" hidden></main>
+    <main class="panel" id="tab-shop" hidden></main>
+    <main class="panel" id="tab-kit" hidden></main>
+  </div>
+</div>
+
+<dialog id="dlg-me">
+  <div class="dh"><h3>Your team</h3><button class="btn sm quiet" id="m-close">Close</button></div>
+  <div class="db" id="m-body"></div>
+  <div class="df"><button class="btn sm" id="m-snd">Sound on</button></div>
+</dialog>
+
+<script src="/assets/common.js"></script>
+<script src="/assets/team.js"></script>
+</body>
+</html>
