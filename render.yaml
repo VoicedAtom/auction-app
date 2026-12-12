@@ -1,0 +1,32 @@
+# Render Blueprint: New > Blueprint, point it at your repository.
+# A paid instance and a disk are used on purpose: a Free instance sleeps when idle and loses its files
+# whenever it restarts, which would wipe teams, quiz answers and bids in the middle of the event.
+services:
+  - type: web
+    name: jido-predastaan
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    disk:
+      name: jido-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: DATA_DIR
+        value: /var/data
+      - key: TRUST_PROXY
+        value: "1"
+      - key: ORGANISER_KEY
+        generateValue: true
+      - key: EVENT_NAME
+        value: JIDO PreDastaan
+      - key: BASE_JC
+        value: "1000"
+      - key: JC_PER_POINT
+        value: "5"
+      - key: QUIZ_SEC
+        value: "1200"

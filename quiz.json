@@ -1,0 +1,38 @@
+[
+  {
+    "id": "q1", "type": "mcq", "marks": 2, "negative": 0.5,
+    "text": "Which component is used to drive a DC motor in both directions?",
+    "options": ["Relay coil only", "H-bridge driver", "Zener diode", "LDR"],
+    "answer": 1
+  },
+  {
+    "id": "q2", "type": "multi", "marks": 4, "partial": true,
+    "text": "Select ALL the sensors that measure distance.",
+    "options": ["HC-SR04 ultrasonic", "VL53L0X time-of-flight", "LDR", "IR obstacle sensor"],
+    "answer": [0, 1, 3]
+  },
+  {
+    "id": "q3", "type": "numeric", "marks": 3, "negative": 0,
+    "text": "A 12 V supply drives a 6 ohm resistor. What current flows, in amperes?",
+    "answer": 2, "tolerance": 0.01,
+    "partial": [{ "within": 0.5, "fraction": 0.5 }]
+  },
+  {
+    "id": "q4", "type": "text", "marks": 3,
+    "text": "In one short phrase: what does PWM stand for?",
+    "answer": ["pulse width modulation"],
+    "keywords": [{ "words": ["pulse"], "marks": 1 }, { "words": ["width"], "marks": 1 }, { "words": ["modulation"], "marks": 1 }]
+  },
+  {
+    "id": "q5", "type": "mcq", "marks": 1,
+    "text": "Which pin voltage level does an ESP32 GPIO use?",
+    "options": ["1.8 V", "3.3 V", "5 V", "12 V"],
+    "answer": 1
+  },
+  {
+    "id": "q6", "type": "multi", "marks": 3, "partial": false, "negative": 1,
+    "text": "Which of these are communication protocols? (all or nothing)",
+    "options": ["I2C", "SPI", "PWM", "UART"],
+    "answer": [0, 1, 3]
+  }
+]
